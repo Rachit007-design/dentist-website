@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { Award, GraduationCap, Star } from "lucide-react";
-import doctorAnusarImg from "@/assets/doctor-anusar.png";
 
 const doctors = [
   {
@@ -14,7 +13,7 @@ const doctors = [
       "Distinguished Alumni Award, 2014",
     ],
     quote: "Every patient deserves a smile they're proud of — built to last a lifetime.",
-    image: doctorAnusarImg,
+    image: "/doctor-anusar.png",
     initials: null,
     accentLight: "from-accent/5 to-transparent",
   },
