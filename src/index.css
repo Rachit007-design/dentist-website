@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light page background — off-white like a well-lit clinic */
+    --background: 210 20% 97%;
+    --foreground: 215 35% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 35% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 35% 12%;
+
+    --primary: 215 40% 13%;
+    --primary-foreground: 60 5% 96%;
+
+    --secondary: 210 18% 93%;
+    --secondary-foreground: 215 35% 12%;
+
+    --muted: 210 18% 93%;
+    --muted-foreground: 215 18% 46%;
+
+    /* Accent: deep emerald — clinical confidence, not neon */
+    --accent: 162 65% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 28% 89%;
+    --input: 214 28% 89%;
+    --ring: 162 65% 30%;
+
+    --radius: 0.75rem;
+
+    /* Deep charcoal for dark sections */
+    --charcoal: 216 28% 10%;
+    --charcoal-foreground: 210 20% 96%;
+
+    /* Emerald color tokens */
+    --emerald: 162 65% 30%;
+    --emerald-foreground: 0 0% 100%;
+
+    /* Subtle gold for awards / trust callouts */
+    --gold: 43 90% 52%;
+    --gold-foreground: 215 40% 13%;
+
+    --shadow-1: 0 2px 12px rgba(0,0,0,0.06);
+    --shadow-2: 0 8px 28px rgba(0,0,0,0.09);
+    --shadow-3: 0 20px 60px rgba(0,0,0,0.14);
+    --shadow-emerald: 0 8px 32px rgba(24, 120, 90, 0.18);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Outfit', sans-serif;
+    overscroll-behavior: none;
+    /* GPU-composited scrolling for premium buttery feel */
+    will-change: scroll-position;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-mono-data {
+    font-family: 'Geist Mono', monospace;
+  }
+  .shadow-level-1 {
+    box-shadow: var(--shadow-1);
+  }
+  .shadow-level-2 {
+    box-shadow: var(--shadow-2);
+  }
+  .shadow-level-3 {
+    box-shadow: var(--shadow-3);
+  }
+  .shadow-accent {
+    box-shadow: var(--shadow-emerald);
+  }
+  /* Grain noise overlay — fixed, pointer-events-none, never on scrolling containers */
+  .grain-overlay::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  .text-gradient-emerald {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(162 65% 28%), hsl(162 60% 42%));
+  }
+  /* Liquid Glass card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), var(--shadow-2);
+  }
+  /* Double-bezel card wrapper */
+  .bezel-outer {
+    background: rgba(0, 0, 0, 0.035);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 6px;
+    border-radius: 1.5rem;
+  }
+  .bezel-inner {
+    background: #ffffff;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    border-radius: calc(1.5rem - 6px);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--accent) / 0.4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--accent) / 0.7); }
